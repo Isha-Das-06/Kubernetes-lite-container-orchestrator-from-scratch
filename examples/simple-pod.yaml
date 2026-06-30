@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: hello-world
+  namespace: default
+spec:
+  replicas: 1
+  containers:
+  - name: app
+    image: /bin/bash
+    command:
+    - "/bin/bash"
+    args:
+    - "-c"
+    - "while true; do echo 'Hello from pod'; sleep 5; done"
+    resources:
+      cpu: 100m
+      memory: 64Mi
+    env:
+      MY_VAR: "test_value"
+  restart_policy: Always
